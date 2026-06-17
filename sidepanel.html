@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TimeSave</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header>
+      <div class="logo">TimeSave</div>
+      <div id="auth-area" class="auth-area"></div>
+    </header>
+
+    <!-- Upgrade banner -->
+    <div id="upgrade-banner" class="upgrade-banner hidden">
+      <span>Unlimited summaries/month with Pro</span>
+      <button id="btn-upgrade-banner">Upgrade to Pro — $5/mo</button>
+    </div>
+
+    <!-- States -->
+    <div id="state-idle" class="state">
+      <div class="idle-content">
+        <div class="idle-icon">▶</div>
+        <p>Navigate to a YouTube video to get an instant summary.</p>
+      </div>
+    </div>
+
+    <div id="state-ready" class="state hidden">
+      <div class="video-detected">
+        <div class="video-thumb-wrap">
+          <img id="video-thumb" src="" alt="" />
+        </div>
+        <div class="video-meta">
+          <div id="video-title" class="video-title"></div>
+          <div id="video-channel" class="video-channel"></div>
+        </div>
+      </div>
+      <button id="btn-summarize" class="btn-primary">Summarize this video</button>
+    </div>
+
+    <div id="state-loading" class="state hidden">
+      <div class="loading-wrap">
+        <div class="spinner"></div>
+        <div id="loading-msg" class="loading-msg">Fetching transcript…</div>
+        <div class="progress-wrap">
+          <div class="progress-track">
+            <div id="progress-bar" class="progress-bar" style="width: 0%"></div>
+          </div>
+          <span id="progress-pct" class="progress-pct">0%</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="state-result" class="state hidden">
+      <div class="result-header">
+        <img id="result-thumb" src="" alt="" class="result-thumb" />
+        <div>
+          <div id="result-title" class="result-title"></div>
+          <div id="result-channel" class="result-channel"></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-label">Summary</div>
+        <div id="result-summary" class="summary-text"></div>
+      </div>
+
+      <div class="section">
+        <div class="section-label">Key Moments</div>
+        <div id="moments-list" class="moments-list"></div>
+      </div>
+
+      <button id="btn-new" class="btn-secondary">↺ Summarize another</button>
+    </div>
+
+    <div id="state-error" class="state hidden">
+      <div class="error-wrap">
+        <div class="error-icon">⚠</div>
+        <div id="error-msg" class="error-msg"></div>
+        <button id="btn-upgrade" class="btn-upgrade hidden">Upgrade to Pro — $5/mo</button>
+        <button id="btn-retry" class="btn-secondary">Try again</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>
